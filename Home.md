@@ -35,6 +35,12 @@ Lets ditch powerpoint presentations for this workshop. Everything you need to wo
 2) [Building a dynamic block](https://github.com/dainemawer/wordcamp-gutenberg/wiki/Building-a-dynamic-block)
 3) [Building a data block](https://github.com/dainemawer/wordcamp-gutenberg/wiki/Building-a-static-block)
 
+## ⌨️ Resources
+
+- [React](https://reactjs.org)
+- [Gutenberg Block API](https://wordpress.org/gutenberg/handbook/)
+- [WP CLI](https://developer.wordpress.org/cli/commands/)
+
 ## 💡 Questions / Contact
 If you have any questions or concerns during the course of the workshop, then open up a Github issue above. This allows me to track all your questions, and gives others a chance to contribute answers. 
 
