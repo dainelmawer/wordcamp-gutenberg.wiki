@@ -37,4 +37,11 @@ Then comes the `save()` function. Save is going to output our block on the front
 1) `return null` and let PHP handle the output
 2) Use Javascript do the work
 
-In our case, Javascript is doing the work. You'll notice that the save function is almost identical to the edit function. We're using `el()` telling it what element to use, we have an empty attributes parameter and the child nodes/text it should output.
+In our case, Javascript is doing the work. You'll notice that the save function is almost identical to the edit function. We're using `el()` telling it what element to use, we have an empty attributes parameter and the child nodes/text it should output. Are you wondering about the empty attributes object in `save`? Well, unless we have a custom attribute, our className value will be applied in `save`, but it doesnt get applied in `edit` unless we tell it to. It would be good to note that this is the case specifically for `className`.
+
+- You should never return a string in `save` - it will get escaped
+- The save function actually saves content in a special way, directly into `post_content`
+
+### Validation
+
+Blocks are validated on initialization and save. You must be careful when creating blocks that there is no difference in markup between the `edit` and the `save` function, otherwise, you will get a scary validation message and things will break. Be careful when writing your `edit` and `save` functions in order to avoid this.
