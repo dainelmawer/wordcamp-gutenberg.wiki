@@ -1,4 +1,4 @@
-# Static Blocks
+# Static Blocks (Gutenblock)
 Static blocks are the "bare minimum" type of block, Gutenberg is capable of outputting. Content and styling don't change unless you make a purpose of programmatically changing it.
 
 ## Why: Static Blocks
