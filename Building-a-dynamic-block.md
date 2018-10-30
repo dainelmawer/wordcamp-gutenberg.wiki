@@ -107,3 +107,18 @@ function onChangeAlignment(newAlignment) {
 }
 ```
 10) Each function takes a parameter which acts as the `new` value of `attributes` - in our `SelectControl`s case, we are updating `props.attributes.alertType` - these functions use a special method attached to `props` called `setAttributes` - it may look complex, but all we're doing is setting `props.attributes.alertType` to its updated value `newAlertType` which React passes through when the event occurs in the browser and saves it in memory.
+
+### Return
+
+1) We now come to the `return` part of our `edit` function. We're going to be returning an `array` of React elements. 
+2) The array we're returning only has 3 elements:
+
+```js
+
+return [
+ controls,
+ el(),
+ el()
+];
+```
+3)
