@@ -12,7 +12,18 @@ The completed block is on the branch: `feature/notification-block` - if you want
 Heres a walkthrough of what's happening:
 
 1) Remove all the comments, this makes the file look A LOT less scary
-2) You'll notice I've changed the name of the block - there's a few places you need to do this, so do a search all for `gutencamp` and replace it with whatever you want your block to be called, don't change your namespace though! All these blocks exist under one namespace!
-3) Change the icon using [Dashicons](https://developer.wordpress.org/resource/dashicons)
-4) Welcome to the `attributes` property. Attributes allow us to specify special properties that will help our block function in a dynamic way. They are defined as an object with sub-properties. First, we create a `content` property, each attribute takes a `type` and a `default` - there are other `attribute.properties` that you can specify, but we dont have a lot of time today! `type` tells Gutenberg what kind of data type we're handling. `default` can be used when we want to display some content to the user when they add the block for the first time. We then add two more attributes: `alignment` and `alertType`. You'll see what these do in a minute.
+2) We need to add way more components here, make sure you have the following added to the top of your file:
+
+```js
+	var Editable = wp.blocks.RichText;
+	var AlignmentToolbar = wp.blocks.AlignmentToolbar;
+	var BlockControls = wp.blocks.BlockControls;
+	var InspectorControls = wp.blocks.InspectorControls;
+	var ToggleControl = wp.components.ToggleControl;
+	var SelectControl = wp.components.SelectControl;
+```
+
+3) You'll notice I've changed the name of the block - there's a few places you need to do this, so do a search all for `gutencamp` and replace it with whatever you want your block to be called, don't change your namespace though! All these blocks exist under one namespace!
+4) Change the icon using [Dashicons](https://developer.wordpress.org/resource/dashicons)
+5) Welcome to the `attributes` property. Attributes allow us to specify special properties that will help our block function in a dynamic way. They are defined as an object with sub-properties. First, we create a `content` property, each attribute takes a `type` and a `default` - there are other `attribute.properties` that you can specify, but we dont have a lot of time today! `type` tells Gutenberg what kind of data type we're handling. `default` can be used when we want to display some content to the user when they add the block for the first time. We then add two more attributes: `alignment` and `alertType`. You'll see what these do in a minute.
 
