@@ -1,6 +1,6 @@
 ```css
 
-// editor.css - Outputs on the Post Editor
+/* editor.css - Outputs on the Post Editor */
 
 .wp-block-gutenworkshop-gutennotification {
 	background-color: #d8eafc;
@@ -29,7 +29,7 @@
 }
 
 
-// style.css - Outputs on the Front-end
+/* style.css - Outputs on the Front-end */
 
 .wp-block-gutenworkshop-gutennotification {
 	background-color: #d8eafc;
