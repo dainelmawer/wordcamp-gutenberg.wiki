@@ -190,4 +190,4 @@ return el(
     content
 );
 ```
-4) Here, we are returning a `<p>` tag, we are only passing in the className and style attributes as well as content. This means, that when Gutenberg saves the post, it captures the `alertType` as well as the `textAlign` and any content that the user has updated / changed.
+4) Here, we are returning a `<p>` tag, we are only passing in the `className` and style attributes as well as content. This means, that when Gutenberg saves the post, it captures the `alertType` as well as the `textAlign` and any content that the user has updated/changed.
