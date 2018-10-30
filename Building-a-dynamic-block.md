@@ -30,11 +30,13 @@ Heres a walkthrough of what's happening:
 
 ## Edit
 1) Within the `edit` function we're going to define some variables that will help us make things a bit simpler:
+
 ```js
 var content = props.attributes.content;
 var alignment = props.attributes.alignment;
 var focus = props.focus;
 ```
+
 `content` you'll notice is a reference to `attributes: {content: {}}` we specified it above. Same for `alignment`. Focus is new, however, if you `console.log(props);` at this point in the `edit` function, you'll notice there are a ton of object properties that we have access to. `focus` tells us if the user has focused the cursor in our current block.
 2) Right, this is where things get a little complicated, but I'm going to walk you through this.
 3) First we're going to create an array called `controls`. `controls` takes a parent `el()` function.
