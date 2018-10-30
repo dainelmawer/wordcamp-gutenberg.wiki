@@ -116,9 +116,9 @@ function onChangeAlignment(newAlignment) {
 ```js
 
 return [
- controls,
- el(),
- el()
+  controls,
+  el(),
+  el()
 ];
 ```
 3)
