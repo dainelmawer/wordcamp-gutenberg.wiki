@@ -43,9 +43,9 @@ var focus = props.focus;
 ```js
 var controls = [
  el(
-  InspectorControls,
-  {},
-  el()
+   InspectorControls,
+   {},
+   el()
  )
 ];
 ```
