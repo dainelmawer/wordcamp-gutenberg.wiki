@@ -121,4 +121,49 @@ return [
   el()
 ];
 ```
-3)
+3) First we add in our `controls` array. 
+4) We can then flesh out the first `el()`: 
+
+```js
+el(
+    BlockControls, {
+     key: 'controls'
+    },
+    el(
+     AlignmentToolbar, {
+        value: alignment,
+        onChange: onChangeAlignment
+     }
+    )
+)
+```
+
+5) We're telling Gutenberg to initialize `BlockControls` and the `AlignmentToolbar`, note how we're passing in `alignment` props as `value` and the `onChangeAlignment` to `onChange`.
+6) Then for the final `el()` of our `return` statement:
+
+```js
+
+el(
+    Editable, {
+       tagName: 'p',
+       className: props.className + ' ' + props.attributes.alertType,
+       value: content,
+       onChange: onChangeContent,
+       style: {
+	  textAlign: alignment
+       },
+       focus: focus,
+       onFocus: props.setFocus
+    }
+)
+```
+7) This `el()` takes `Editable` as a React element, and we pass it a ton of `attributes`. There are some things to point out here though. 
+8) Note how we're passing in `props.attributes.alertType` as part of the CSS class name? This is so we can style the alerts differently depening on if they are a `sucess`, `warning` or `error`. 
+9) `value` is set to our `content` variable. 
+10) `onChange` yet again takes our `onChangeContent` function which ensures we have the value the user entered in the editor. 
+11) We output the `text-align` css property as an inline `style=""` attribute - not that the CSS properties here use `camelCase` as we're dealing with an `object`
+12) Next we simply just keep track of focus in the block so we can better align with how Gutenberg works.
+
+That was a mammoth task, you're done with `edit`!
+
+## Save
