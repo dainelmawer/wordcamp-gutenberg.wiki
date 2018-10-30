@@ -51,4 +51,37 @@ var controls = [
  )
 ];
 ```
+6) This may seem complicated but all we're really doing is creating a React element. `InspectorControls is the element we want to create, the `{}` tells React we arent passing any attributes to the element and the last `el()` is the children we want to nest inside `InspectorControls`
+7) Next, we're going to flesh out our nested `el()` - we're going to follow the same pattern here:
 
+```js
+el(
+    SelectControl,
+    {
+     label: __('Change Alert Type'),
+     help: __('Allows you to choose a class to style the alert'),
+     onChange: onChangeSelect,
+     options: [
+         {
+           value: 'default',
+           label: 'Default'
+         },
+         {
+           value: 'success',
+           label: 'Success'
+         },
+         {
+           value: 'danger',
+           label: 'Danger'
+         },
+         {
+          value: 'warning',
+          label: 'Warning'
+         }
+     ]
+    }
+)
+
+```
+
+8) So whats going on here now? We're telling Gutenberg to create an instance of the `SelectControl` element (creates a select) we then fill out some `attributes` for `SelectControl` among others it takes: `label`, `help` for help text to explain to the user how to use it or what it does, we then specify an `onChange` property which takes a function that we will define later. Whenever we use are `select`, this function gets called. Finally we specify some `options`, this comes in the form of an `object array`, it `object` takes a `value` and a `label` property. Is this starting to make sense? These properties will be output on an `<option></option>` element. React and Gutenberg are doing all the hard work for us.
