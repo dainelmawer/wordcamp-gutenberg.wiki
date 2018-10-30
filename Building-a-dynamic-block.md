@@ -28,6 +28,13 @@ Heres a walkthrough of what's happening:
 6) Next we're going to tackle the `edit` function. In order to access `attributes` we need to pass through `props` to the `edit` function as a parameter. `attributes` is simply just an object on `props`, so we just need to pass in the parent `props`
 
 ## Edit
+
+```js
+
+edit: ( props ) => {
+
+}
+```
 1) Within the `edit` function we're going to define some variables that will help us make things a bit simpler:
 
 ```js
@@ -156,6 +163,13 @@ createElement(
 That was a mammoth task, you're done with `edit`!
 
 ## Save
+
+```js
+
+save: ( props ) => {
+
+}
+```
 
 Thankfully, the `save` function is a lot less complicated. 
 1) For simplicity sake we cache some `attributes`:
