@@ -24,6 +24,21 @@ Heres a walkthrough of what's happening:
 
 3) You'll notice I've changed the name of the block - there's a few places you need to do this, so do a search all for `gutencamp` and replace it with whatever you want your block to be called, don't change your namespace though! All these blocks exist under one namespace!
 4) Change the icon using [Dashicons](https://developer.wordpress.org/resource/dashicons)
+
+```js
+attributes: {
+    content: {
+        type: 'string',
+        default: 'Editable block content...',
+    },
+    alignment: {
+        type: 'string',
+    },
+    alertType: {
+        type: 'string',
+    }
+},
+```
 5) Welcome to the `attributes` property. Attributes allow us to specify special properties that will help our block function in a dynamic way. They are defined as an object with sub-properties. First, we create a `content` property, each attribute takes a `type` and a `default` - there are other `attribute.properties` that you can specify, but we dont have a lot of time today! `type` tells Gutenberg what kind of data type we're handling. `default` can be used when we want to display some content to the user when they add the block for the first time. We then add two more attributes: `alignment` and `alertType`. You'll see what these do in a minute.
 6) Next we're going to tackle the `edit` function. In order to access `attributes` we need to pass through `props` to the `edit` function as a parameter. `attributes` is simply just an object on `props`, so we just need to pass in the parent `props`
 
