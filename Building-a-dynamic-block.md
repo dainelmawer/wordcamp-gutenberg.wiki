@@ -37,10 +37,10 @@ var alignment = props.attributes.alignment;
 var focus = props.focus;
 ```
 
-`content` you'll notice is a reference to `attributes: {content: {}}` we specified it above. Same for `alignment`. Focus is new, however, if you `console.log(props);` at this point in the `edit` function, you'll notice there are a ton of object properties that we have access to. `focus` tells us if the user has focused the cursor in our current block.
-2) Right, this is where things get a little complicated, but I'm going to walk you through this.
-3) First we're going to create an array called `controls`. `controls` takes a parent `el()` function.
-4) Nested in the `el()` we're going to call our `InspectorControl` element, along with an empty `object` and another `el()`. It should look something like this:
+2) `content` you'll notice is a reference to `attributes: {content: {}}` we specified it above. Same for `alignment`. Focus is new, however, if you `console.log(props);` at this point in the `edit` function, you'll notice there are a ton of object properties that we have access to. `focus` tells us if the user has focused the cursor in our current block.
+3) Right, this is where things get a little complicated, but I'm going to walk you through this.
+4) First we're going to create an array called `controls`. `controls` takes a parent `el()` function.
+5) Nested in the `el()` we're going to call our `InspectorControl` element, along with an empty `object` and another `el()`. It should look something like this:
 
 ```js
 var controls = [
