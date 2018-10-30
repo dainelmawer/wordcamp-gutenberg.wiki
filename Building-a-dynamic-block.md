@@ -85,3 +85,25 @@ el(
 ```
 
 8) So whats going on here now? We're telling Gutenberg to create an instance of the `SelectControl` element (creates a select) we then fill out some `attributes` for `SelectControl` among others it takes: `label`, `help` for help text to explain to the user how to use it or what it does, we then specify an `onChange` property which takes a function that we will define later. Whenever we use are `select`, this function gets called. Finally we specify some `options`, this comes in the form of an `object array`, it `object` takes a `value` and a `label` property. Is this starting to make sense? These properties will be output on an `<option></option>` element. React and Gutenberg are doing all the hard work for us.
+9) Great! Next we're going to create a few functions now `onChangeContent`, `onChangeAlignment`, `onChangeSelect` - these functions are still being defined in our `edit` function. These functions essentially all do the same thing, but with different `attributes`.
+
+```js
+function onChangeSelect( newAlertType ) {
+    props.setAttributes({
+        alertType: newAlertType
+    })
+}
+
+function onChangeContent(updatedContent) {
+    props.setAttributes({
+        content: updatedContent
+    });
+}
+
+function onChangeAlignment(newAlignment) {
+    props.setAttributes({
+         alignment: newAlignment
+    });
+}
+```
+10) Each function takes a parameter which acts as the `new` value of `attributes` - in our `SelectControl`s case, we are updating `props.attributes.alertType` - these functions use a special method attached to `props` called `setAttributes` - it may look complex, but all we're doing is setting `props.attributes.alertType` to its updated value `newAlertType` which React passes through when the event occurs in the browser and saves it in memory.
