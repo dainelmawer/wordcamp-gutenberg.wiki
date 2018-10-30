@@ -15,12 +15,11 @@ Heres a walkthrough of what's happening:
 2) We need to add way more components here, make sure you have the following added to the top of your file:
 
 ```js
-	var Editable = wp.blocks.RichText;
-	var AlignmentToolbar = wp.blocks.AlignmentToolbar;
-	var BlockControls = wp.blocks.BlockControls;
-	var InspectorControls = wp.blocks.InspectorControls;
-	var ToggleControl = wp.components.ToggleControl;
-	var SelectControl = wp.components.SelectControl;
+	const { RichText, AlignmentToolbar, BlockControls, InspectorControls } = wp.editor;
+	const { SelectControl } = wp.components;
+	const { createElement } = wp.element;
+	const { registerBlockType } = wp.blocks;
+	const { __ } = wp.i18n;
 ```
 
 3) You'll notice I've changed the name of the block - there's a few places you need to do this, so do a search all for `gutencamp` and replace it with whatever you want your block to be called, don't change your namespace though! All these blocks exist under one namespace!
@@ -32,35 +31,37 @@ Heres a walkthrough of what's happening:
 1) Within the `edit` function we're going to define some variables that will help us make things a bit simpler:
 
 ```js
-var content = props.attributes.content;
-var alignment = props.attributes.alignment;
-var focus = props.focus;
+const { content, alignment, focus } = props.attributes;
 ```
 
 2) `content` you'll notice is a reference to `attributes: {content: {}}` we specified it above. Same for `alignment`. Focus is new, however, if you `console.log(props);` at this point in the `edit` function, you'll notice there are a ton of object properties that we have access to. `focus` tells us if the user has focused the cursor in our current block.
 3) Right, this is where things get a little complicated, but I'm going to walk you through this.
-4) First we're going to create an array called `controls`. `controls` takes a parent `el()` function.
-5) Nested in the `el()` we're going to call our `InspectorControl` element, along with an empty `object` and another `el()`. It should look something like this:
+4) First we're going to create an array called `controls`. `controls` takes a parent `createElement()` function.
+5) Nested in the `createElement()` we're going to call our `InspectorControl` element, along with an empty `object` and another `createElement()`. It should look something like this:
 
 ```js
 var controls = [
- el(
+ createElement(
    InspectorControls,
    {},
-   el()
+   createElement()
  )
 ];
 ```
-6) This may seem complicated but all we're really doing is creating a React element. `InspectorControls` is the element we want to create, the `{}` tells React we arent passing any attributes to the element and the last `el()` is the children we want to nest inside `InspectorControls`
-7) Next, we're going to flesh out our nested `el()` - we're going to follow the same pattern here:
+6) This may seem complicated but all we're really doing is creating a React element. `InspectorControls` is the element we want to create, the `{}` tells React we arent passing any attributes to the element and the last `createElement()` is the children we want to nest inside `InspectorControls`
+7) Next, we're going to flesh out our nested `createElement()` - we're going to follow the same pattern here:
 
 ```js
-el(
+createElement(
     SelectControl,
     {
      label: __('Change Alert Type'),
      help: __('Allows you to choose a class to style the alert'),
-     onChange: onChangeSelect,
+     onChange: ( newAlertType ) => {
+	props.setAttributes({
+	   alertType: newAlertType
+	})
+     },
      options: [
          {
            value: 'default',
@@ -85,28 +86,8 @@ el(
 ```
 
 8) So whats going on here now? We're telling Gutenberg to create an instance of the `SelectControl` element (creates a select) we then fill out some `attributes` for `SelectControl` among others it takes: `label`, `help` for help text to explain to the user how to use it or what it does, we then specify an `onChange` property which takes a function that we will define later. Whenever we use are `select`, this function gets called. Finally we specify some `options`, this comes in the form of an `object array`, it `object` takes a `value` and a `label` property. Is this starting to make sense? These properties will be output on an `<option></option>` element. React and Gutenberg are doing all the hard work for us.
-9) Great! Next we're going to create a few functions now `onChangeContent`, `onChangeAlignment`, `onChangeSelect` - these functions are still being defined in our `edit` function. These functions essentially all do the same thing, but with different `attributes`.
-
-```js
-function onChangeSelect( newAlertType ) {
-    props.setAttributes({
-        alertType: newAlertType
-    })
-}
-
-function onChangeContent(updatedContent) {
-    props.setAttributes({
-        content: updatedContent
-    });
-}
-
-function onChangeAlignment(newAlignment) {
-    props.setAttributes({
-         alignment: newAlignment
-    });
-}
-```
-10) Each function takes a parameter which acts as the `new` value of `attributes` - in our `SelectControl`s case, we are updating `props.attributes.alertType` - these functions use a special method attached to `props` called `setAttributes` - it may look complex, but all we're doing is setting `props.attributes.alertType` to its updated value `newAlertType` which React passes through when the event occurs in the browser and saves it in memory.
+9) Note the `onChangeSelect` - this function is defined in our `edit` function. 
+10) The function takes a parameter which acts as the `new` value of `attributes` - in our `SelectControl`s case, we are updating `props.attributes.alertType` - these functions use a special method attached to `props` called `setAttributes` - it may look complex, but all we're doing is setting `props.attributes.alertType` to its updated value `newAlertType` which React passes through when the event occurs in the browser and saves it in memory.
 
 ### Return
 
@@ -117,38 +98,46 @@ function onChangeAlignment(newAlignment) {
 
 return [
   controls,
-  el(),
-  el()
+  createElement(),
+  createElement()
 ];
 ```
 3) First we add in our `controls` array. 
-4) We can then flesh out the first `el()`: 
+4) We can then flesh out the first `createElement()`: 
 
 ```js
-el(
+createElement(
     BlockControls, {
      key: 'controls'
     },
-    el(
+    createElement(
      AlignmentToolbar, {
         value: alignment,
-        onChange: onChangeAlignment
+        onChange: ( newAlignment ) => {
+	    props.setAttributes({
+	        alignment: newAlignment
+	    });
+	}
      }
     )
 )
 ```
 
 5) We're telling Gutenberg to initialize `BlockControls` and the `AlignmentToolbar`, note how we're passing in `alignment` props as `value` and the `onChangeAlignment` to `onChange`.
-6) Then for the final `el()` of our `return` statement:
+6) Then for the final `createElement()` of our `return` statement:
 
 ```js
 
-el(
+createElement(
     Editable, {
        tagName: 'p',
        className: props.className + ' ' + props.attributes.alertType,
        value: content,
-       onChange: onChangeContent,
+       onChange: ( updatedContent ) => {
+           props.setAttributes({
+	       content: updatedContent
+	   });
+       },
        style: {
 	  textAlign: alignment
        },
@@ -157,7 +146,7 @@ el(
     }
 )
 ```
-7) This `el()` takes `Editable` as a React element, and we pass it a ton of `attributes`. There are some things to point out here though. 
+7) This `createElement()` takes `Editable` as a React element, and we pass it a ton of `attributes`. There are some things to point out here though. 
 8) Note how we're passing in `props.attributes.alertType` as part of the CSS class name? This is so we can style the alerts differently depening on if they are a `sucess`, `warning` or `error`. 
 9) `value` is set to our `content` variable. 
 10) `onChange` yet again takes our `onChangeContent` function which ensures we have the value the user entered in the editor. 
@@ -180,7 +169,7 @@ var alertType = props.attributes.alertType;
 3) Next we need to `return`:
 
 ```js
-return el(
+return createElement(
    'p', {
        className: props.className + ' ' + alertType,
        style: {
