@@ -7,5 +7,12 @@ Dynamic blocks provide a way to create highly customizable experiences for conte
 ## How: Dynamic Blocks
 You'll want to be working in this block `wp-content/plugins/wordcamp-gutenberg/blocks/gutencamp/block.js`
 
+The completed block is on the branch: `feature/notification-block` - if you want to build it yourself following these instructions, just check out a new branch from `master`: `git checkout -b feature/your-branch-name`
+
 Heres a walkthrough of what's happening:
+
+1) Remove all the comments, this makes the file look A LOT less scary
+2) You'll notice I've changed the name of the block - there's a few places you need to do this, so do a search all for `gutencamp` and replace it with whatever you want your block to be called, don't change your namespace though! All these blocks exist under one namespace!
+3) Change the icon using [Dashicons](https://developer.wordpress.org/resource/dashicons)
+4) Welcome to the `attributes` property. Attributes allow us to specify special properties that will help our block function in a dynamic way. They are defined as an object with sub-properties. First, we create a `content` property, each attribute takes a `type` and a `default` - there are other `attribute.properties` that you can specify, but we dont have a lot of time today! `type` tells Gutenberg what kind of data type we're handling. `default` can be used when we want to display some content to the user when they add the block for the first time. We then add two more attributes: `alignment` and `alertType`. You'll see what these do in a minute.
 
