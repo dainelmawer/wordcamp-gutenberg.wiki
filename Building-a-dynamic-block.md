@@ -167,3 +167,27 @@ el(
 That was a mammoth task, you're done with `edit`!
 
 ## Save
+
+Thankfully, the `save` function is a lot less complicated. 
+1) For simplicity sake we cache some `attributes`:
+
+```js
+var content = props.attributes.content;
+var alignment = props.attributes.alignment;
+var alertType = props.attributes.alertType;
+```
+2) The above step is not necessary, it just makes things a bit cleaner.
+3) Next we need to `return`:
+
+```js
+return el(
+   'p', {
+       className: props.className + ' ' + alertType,
+       style: {
+	  textAlign: alignment
+       },
+    },
+    content
+);
+```
+4) Here, we are returning a `<p>` tag, we are only passing in the className and style attributes as well as content. This means, that when Gutenberg saves the post, it captures the `alertType` as well as the `textAlign` and any content that the user has updated / changed.
