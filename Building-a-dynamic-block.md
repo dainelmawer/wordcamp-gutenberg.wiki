@@ -26,4 +26,14 @@ Heres a walkthrough of what's happening:
 3) You'll notice I've changed the name of the block - there's a few places you need to do this, so do a search all for `gutencamp` and replace it with whatever you want your block to be called, don't change your namespace though! All these blocks exist under one namespace!
 4) Change the icon using [Dashicons](https://developer.wordpress.org/resource/dashicons)
 5) Welcome to the `attributes` property. Attributes allow us to specify special properties that will help our block function in a dynamic way. They are defined as an object with sub-properties. First, we create a `content` property, each attribute takes a `type` and a `default` - there are other `attribute.properties` that you can specify, but we dont have a lot of time today! `type` tells Gutenberg what kind of data type we're handling. `default` can be used when we want to display some content to the user when they add the block for the first time. We then add two more attributes: `alignment` and `alertType`. You'll see what these do in a minute.
+6) Next we're going to tackle the `edit` function. In order to access `attributes` we need to pass through `props` to the `edit` function as a parameter. `attributes` is simply just an object on `props`, so we just need to pass in the parent `props`
+
+## Edit
+1) Within the `edit` function we're going to define some variables that will help us make things a bit simpler:
+```js
+var content = props.attributes.content;
+var alignment = props.attributes.alignment;
+var focus = props.focus;
+```
+`content` you'll notice is a reference to `attributes: {content: {}}` we specified it above. Same for `alignment`. Focus is new, however, if you `console.log(props);` at this point in the `edit` function, you'll notice there are a ton of object properties that we have access to. `focus` tells us if the user has focused the cursor in our current block.
 
