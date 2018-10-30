@@ -51,7 +51,7 @@ var controls = [
  )
 ];
 ```
-6) This may seem complicated but all we're really doing is creating a React element. `InspectorControls is the element we want to create, the `{}` tells React we arent passing any attributes to the element and the last `el()` is the children we want to nest inside `InspectorControls`
+6) This may seem complicated but all we're really doing is creating a React element. `InspectorControls` is the element we want to create, the `{}` tells React we arent passing any attributes to the element and the last `el()` is the children we want to nest inside `InspectorControls`
 7) Next, we're going to flesh out our nested `el()` - we're going to follow the same pattern here:
 
 ```js
